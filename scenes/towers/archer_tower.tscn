@@ -1,0 +1,99 @@
+[gd_scene load_steps=7 format=3 uid="uid://d1a2b3c4d5e6f"]
+
+[ext_resource type="Script" path="res://scripts/tower_base.gd" id="1_tower"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(32, 32)
+
+[sub_resource type="Gradient" id="Gradient_1"]
+colors = PackedColorArray(0.8, 0.6, 0.4, 1, 0.6, 0.4, 0.2, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1"]
+gradient = SubResource("Gradient_1")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_2"]
+colors = PackedColorArray(1, 0.9, 0.7, 1, 0.8, 0.6, 0.3, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2"]
+gradient = SubResource("Gradient_2")
+fill_from = Vector2(0, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="ArcherTower" type="StaticBody2D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_tower")
+tower_range = 250.0
+attack_damage = 15.0
+attack_speed = 2.0
+projectile_speed = 500.0
+tower_type = "archer"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Shadow" type="Polygon2D" parent="."]
+z_index = -1
+position = Vector2(3, 5)
+color = Color(0, 0, 0, 0.3)
+polygon = PackedVector2Array(-18, 20, 18, 20, 18, -20, -18, -20)
+
+[node name="Base" type="Polygon2D" parent="."]
+color = Color(0.4, 0.3, 0.2, 1)
+polygon = PackedVector2Array(-16, 18, 16, 18, 16, -18, -16, -18)
+
+[node name="Stone" type="Polygon2D" parent="."]
+position = Vector2(0, 5)
+color = Color(0.6, 0.5, 0.4, 1)
+polygon = PackedVector2Array(-14, 10, 14, 10, 14, -10, -14, -10)
+
+[node name="Wood" type="Polygon2D" parent="."]
+position = Vector2(0, -8)
+color = Color(0.7, 0.5, 0.3, 1)
+polygon = PackedVector2Array(-12, 8, 12, 8, 12, -8, -12, -8)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.3)
+scale = Vector2(32, 32)
+texture = SubResource("GradientTexture2D_1")
+
+[node name="Turret" type="Node2D" parent="."]
+
+[node name="TurretBase" type="Polygon2D" parent="Turret"]
+color = Color(0.5, 0.4, 0.3, 1)
+polygon = PackedVector2Array(-6, 6, 6, 6, 6, -6, -6, -6)
+
+[node name="Bow" type="Polygon2D" parent="Turret"]
+position = Vector2(8, 0)
+color = Color(0.8, 0.6, 0.3, 1)
+polygon = PackedVector2Array(-2, 8, 0, 8, 2, 4, 2, -4, 0, -8, -2, -8, -2, -6, 0, -4, 0, 4, -2, 6)
+
+[node name="BowString" type="Line2D" parent="Turret"]
+position = Vector2(8, 0)
+points = PackedVector2Array(-2, 7, -6, 0, -2, -7)
+width = 1.0
+default_color = Color(0.9, 0.9, 0.8, 1)
+
+[node name="Arrow" type="Polygon2D" parent="Turret"]
+visible = false
+position = Vector2(12, 0)
+color = Color(0.9, 0.8, 0.4, 1)
+polygon = PackedVector2Array(0, 1, 8, 0, 0, -1)
+
+[node name="Highlight" type="Polygon2D" parent="."]
+modulate = Color(1, 1, 1, 0.4)
+position = Vector2(-8, -10)
+polygon = PackedVector2Array(0, 0, 16, 0, 12, 4, 0, 4)
+
+[node name="RangeArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RangeArea"]
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(1, 0.9, 0.7, 1)
+energy = 0.3
+texture_scale = 2.0

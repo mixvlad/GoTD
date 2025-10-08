@@ -1,0 +1,180 @@
+[gd_scene load_steps=5 format=3 uid="uid://bvnq2x7c8d9e0"]
+
+[ext_resource type="PackedScene" uid="uid://b0rxhwk3abcvp" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://k8h9i0j1k2l3m" path="res://scenes/base.tscn" id="2_base"]
+[ext_resource type="PackedScene" uid="uid://j7g8h9i0j1k2l" path="res://scenes/game_ui.tscn" id="3_ui"]
+[ext_resource type="Script" path="res://scripts/wave_manager.gd" id="5_wave"]
+[ext_resource type="Script" path="res://scripts/main.gd" id="6_main"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("6_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[node name="WaveManager" type="Node" parent="."]
+script = ExtResource("5_wave")
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Background" type="ColorRect" parent="Level"]
+offset_left = -2000.0
+offset_top = -1200.0
+offset_right = 2000.0
+offset_bottom = 1200.0
+color = Color(0.15, 0.2, 0.15, 1)
+
+[node name="Ground" type="Polygon2D" parent="Level"]
+color = Color(0.2, 0.35, 0.2, 1)
+polygon = PackedVector2Array(-2000, -1000, 2000, -1000, 2000, 1000, -2000, 1000)
+
+[node name="GrassPatches" type="Node2D" parent="Level"]
+
+[node name="Patch1" type="Polygon2D" parent="Level/GrassPatches"]
+position = Vector2(-600, -300)
+color = Color(0.25, 0.4, 0.25, 1)
+polygon = PackedVector2Array(-80, -60, 80, -50, 70, 60, -70, 50)
+
+[node name="Patch2" type="Polygon2D" parent="Level/GrassPatches"]
+position = Vector2(300, -400)
+color = Color(0.18, 0.32, 0.18, 1)
+polygon = PackedVector2Array(-100, -70, 90, -60, 95, 70, -90, 65)
+
+[node name="Patch3" type="Polygon2D" parent="Level/GrassPatches"]
+position = Vector2(-200, 350)
+color = Color(0.22, 0.37, 0.22, 1)
+polygon = PackedVector2Array(-90, -80, 100, -70, 90, 75, -85, 70)
+
+[node name="Patch4" type="Polygon2D" parent="Level/GrassPatches"]
+position = Vector2(500, 300)
+color = Color(0.19, 0.33, 0.19, 1)
+polygon = PackedVector2Array(-70, -90, 80, -85, 75, 90, -75, 85)
+
+[node name="Path" type="Polygon2D" parent="Level"]
+color = Color(0.35, 0.28, 0.2, 1)
+polygon = PackedVector2Array(-800, -60, 800, -60, 800, 60, -800, 60)
+
+[node name="PathBorder1" type="Line2D" parent="Level"]
+points = PackedVector2Array(-800, -60, 800, -60)
+width = 3.0
+default_color = Color(0.3, 0.23, 0.15, 1)
+
+[node name="PathBorder2" type="Line2D" parent="Level"]
+points = PackedVector2Array(-800, 60, 800, 60)
+width = 3.0
+default_color = Color(0.3, 0.23, 0.15, 1)
+
+[node name="Base" parent="Level" instance=ExtResource("2_base")]
+position = Vector2(800, 0)
+
+[node name="SpawnPoints" type="Node2D" parent="Level"]
+
+[node name="SpawnPoint1" type="Marker2D" parent="Level/SpawnPoints"]
+position = Vector2(-800, 0)
+
+[node name="SpawnPoint2" type="Marker2D" parent="Level/SpawnPoints"]
+position = Vector2(-800, -100)
+
+[node name="SpawnPoint3" type="Marker2D" parent="Level/SpawnPoints"]
+position = Vector2(-800, 100)
+
+[node name="Decorations" type="Node2D" parent="Level"]
+
+[node name="Tree1" type="Node2D" parent="Level/Decorations"]
+position = Vector2(-400, -220)
+
+[node name="Trunk" type="Polygon2D" parent="Level/Decorations/Tree1"]
+color = Color(0.35, 0.25, 0.15, 1)
+polygon = PackedVector2Array(-8, 40, 8, 40, 6, -10, -6, -10)
+
+[node name="Foliage" type="Polygon2D" parent="Level/Decorations/Tree1"]
+position = Vector2(0, -20)
+color = Color(0.15, 0.35, 0.15, 1)
+polygon = PackedVector2Array(-25, 30, 0, -30, 25, 30, 20, 35, 0, 10, -20, 35)
+
+[node name="Shadow" type="Polygon2D" parent="Level/Decorations/Tree1"]
+z_index = -1
+position = Vector2(3, 42)
+color = Color(0, 0, 0, 0.3)
+polygon = PackedVector2Array(-20, 5, 20, 5, 15, 0, -15, 0)
+
+[node name="Tree2" type="Node2D" parent="Level/Decorations"]
+position = Vector2(250, -270)
+
+[node name="Trunk" type="Polygon2D" parent="Level/Decorations/Tree2"]
+color = Color(0.35, 0.25, 0.15, 1)
+polygon = PackedVector2Array(-7, 35, 7, 35, 5, -8, -5, -8)
+
+[node name="Foliage" type="Polygon2D" parent="Level/Decorations/Tree2"]
+position = Vector2(0, -18)
+color = Color(0.12, 0.32, 0.12, 1)
+polygon = PackedVector2Array(-22, 28, 0, -28, 22, 28, 18, 32, 0, 8, -18, 32)
+
+[node name="Shadow" type="Polygon2D" parent="Level/Decorations/Tree2"]
+z_index = -1
+position = Vector2(2, 37)
+color = Color(0, 0, 0, 0.3)
+polygon = PackedVector2Array(-18, 4, 18, 4, 13, 0, -13, 0)
+
+[node name="Tree3" type="Node2D" parent="Level/Decorations"]
+position = Vector2(-320, 240)
+
+[node name="Trunk" type="Polygon2D" parent="Level/Decorations/Tree3"]
+color = Color(0.35, 0.25, 0.15, 1)
+polygon = PackedVector2Array(-9, 42, 9, 42, 7, -12, -7, -12)
+
+[node name="Foliage" type="Polygon2D" parent="Level/Decorations/Tree3"]
+position = Vector2(0, -22)
+color = Color(0.16, 0.36, 0.16, 1)
+polygon = PackedVector2Array(-27, 32, 0, -32, 27, 32, 22, 37, 0, 12, -22, 37)
+
+[node name="Shadow" type="Polygon2D" parent="Level/Decorations/Tree3"]
+z_index = -1
+position = Vector2(3, 44)
+color = Color(0, 0, 0, 0.3)
+polygon = PackedVector2Array(-22, 6, 22, 6, 17, 0, -17, 0)
+
+[node name="Rock1" type="Node2D" parent="Level/Decorations"]
+position = Vector2(50, -200)
+
+[node name="Rock" type="Polygon2D" parent="Level/Decorations/Rock1"]
+color = Color(0.45, 0.45, 0.45, 1)
+polygon = PackedVector2Array(-25, 20, -15, -20, 0, -25, 20, -18, 28, 15, 15, 22)
+
+[node name="Highlight" type="Polygon2D" parent="Level/Decorations/Rock1"]
+modulate = Color(1, 1, 1, 0.3)
+position = Vector2(-10, -12)
+polygon = PackedVector2Array(0, 0, 15, 0, 12, 5, 0, 5)
+
+[node name="Shadow" type="Polygon2D" parent="Level/Decorations/Rock1"]
+z_index = -1
+position = Vector2(3, 3)
+color = Color(0, 0, 0, 0.35)
+polygon = PackedVector2Array(-20, 20, 20, 20, 25, 15, -15, 15)
+
+[node name="Rock2" type="Node2D" parent="Level/Decorations"]
+position = Vector2(-180, 220)
+
+[node name="Rock" type="Polygon2D" parent="Level/Decorations/Rock2"]
+color = Color(0.42, 0.42, 0.42, 1)
+polygon = PackedVector2Array(-20, 18, -12, -18, 2, -22, 18, -16, 24, 13, 12, 20)
+
+[node name="Highlight" type="Polygon2D" parent="Level/Decorations/Rock2"]
+modulate = Color(1, 1, 1, 0.3)
+position = Vector2(-8, -10)
+polygon = PackedVector2Array(0, 0, 12, 0, 10, 4, 0, 4)
+
+[node name="Shadow" type="Polygon2D" parent="Level/Decorations/Rock2"]
+z_index = -1
+position = Vector2(2, 3)
+color = Color(0, 0, 0, 0.35)
+polygon = PackedVector2Array(-18, 18, 18, 18, 22, 13, -12, 13)
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(0, 0)
+
+[node name="GameUI" parent="." instance=ExtResource("3_ui")]
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="."]
+color = Color(1, 0.95, 0.85, 1)
+energy = 0.3
+blend_mode = 1

@@ -1,0 +1,103 @@
+[gd_scene load_steps=5 format=3 uid="uid://e2b3c4d5e6f7g"]
+
+[ext_resource type="Script" path="res://scripts/tower_base.gd" id="1_tower"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(40, 40)
+
+[sub_resource type="Gradient" id="Gradient_1"]
+colors = PackedColorArray(0.4, 0.4, 0.4, 1, 0.2, 0.2, 0.2, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1"]
+gradient = SubResource("Gradient_1")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="CannonTower" type="StaticBody2D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_tower")
+tower_range = 300.0
+attack_damage = 40.0
+attack_speed = 0.5
+projectile_speed = 350.0
+tower_type = "cannon"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Shadow" type="Polygon2D" parent="."]
+z_index = -1
+position = Vector2(4, 6)
+color = Color(0, 0, 0, 0.4)
+polygon = PackedVector2Array(-22, 22, 22, 22, 22, -22, -22, -22)
+
+[node name="Base" type="Polygon2D" parent="."]
+color = Color(0.3, 0.3, 0.3, 1)
+polygon = PackedVector2Array(-20, 20, 20, 20, 20, -20, -20, -20)
+
+[node name="Stone1" type="Polygon2D" parent="."]
+position = Vector2(0, 8)
+color = Color(0.45, 0.45, 0.45, 1)
+polygon = PackedVector2Array(-18, 10, 18, 10, 18, -10, -18, -10)
+
+[node name="Stone2" type="Polygon2D" parent="."]
+position = Vector2(0, -8)
+color = Color(0.4, 0.4, 0.4, 1)
+polygon = PackedVector2Array(-18, 10, 18, 10, 18, -10, -18, -10)
+
+[node name="Platform" type="Polygon2D" parent="."]
+color = Color(0.35, 0.35, 0.35, 1)
+polygon = PackedVector2Array(-16, 4, 16, 4, 16, -4, -16, -4)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.2)
+scale = Vector2(40, 40)
+texture = SubResource("GradientTexture2D_1")
+
+[node name="Turret" type="Node2D" parent="."]
+
+[node name="TurretBase" type="Polygon2D" parent="Turret"]
+color = Color(0.25, 0.25, 0.25, 1)
+polygon = PackedVector2Array(-8, 8, 8, 8, 8, -8, -8, -8)
+
+[node name="CannonBarrel" type="Polygon2D" parent="Turret"]
+position = Vector2(10, 0)
+color = Color(0.2, 0.2, 0.2, 1)
+polygon = PackedVector2Array(-4, 5, 16, 4, 18, 0, 16, -4, -4, -5)
+
+[node name="BarrelEnd" type="Polygon2D" parent="Turret"]
+position = Vector2(28, 0)
+color = Color(0.15, 0.15, 0.15, 1)
+polygon = PackedVector2Array(-2, 4, 2, 3, 2, -3, -2, -4)
+
+[node name="CannonWheel1" type="Polygon2D" parent="Turret"]
+position = Vector2(-4, 6)
+color = Color(0.3, 0.25, 0.2, 1)
+polygon = PackedVector2Array(-3, 3, 3, 3, 3, -3, -3, -3)
+
+[node name="CannonWheel2" type="Polygon2D" parent="Turret"]
+position = Vector2(-4, -6)
+color = Color(0.3, 0.25, 0.2, 1)
+polygon = PackedVector2Array(-3, 3, 3, 3, 3, -3, -3, -3)
+
+[node name="MetalRing" type="Polygon2D" parent="Turret"]
+position = Vector2(14, 0)
+color = Color(0.4, 0.4, 0.4, 1)
+polygon = PackedVector2Array(-2, 5, 0, 5, 0, -5, -2, -5)
+
+[node name="Highlight" type="Polygon2D" parent="."]
+modulate = Color(1, 1, 1, 0.3)
+position = Vector2(-10, -12)
+polygon = PackedVector2Array(0, 0, 20, 0, 16, 4, 0, 4)
+
+[node name="RangeArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RangeArea"]
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(1, 0.7, 0.4, 1)
+energy = 0.25
+texture_scale = 2.5
